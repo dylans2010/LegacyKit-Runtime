@@ -1,14 +1,19 @@
 {
   "name": "LegacyKitRuntime",
   "version": "1.0.0",
+  "swiftPackage": {
+    "url": "https://github.com/dylans2010/LegacyKit-Runtime",
+    "xcframeworkPath": "Runtime/LegacyCore.xcframework",
+    "xcframeworkArchive": {
+      "url": "https://raw.githubusercontent.com/dylans2010/LegacyKit-Runtime/main/Runtime/LegacyCore.xcframework.zip",
+      "size": 53798126,
+      "sha256": "03623bd074603713c8fc9d8063229d0c56bf58566c92cd8c6ed5ea09dee692e6"
+    }
+  },
   "runtimeAssets": {
     "url": "https://raw.githubusercontent.com/dylans2010/LegacyKit-Runtime/main/Runtime/LegacyKitRuntime.zip",
-    "size": 21740233,
-    "sha256": "d4a89321bb0f4c01c0b8f85d4ac9fc038f8f290af07c0bb83ef4e13b0ae4e3bb"
-  },
-  "xcframework": {
-    "url": "https://raw.githubusercontent.com/dylans2010/LegacyKit-Runtime/main/Runtime/LegacyCore.xcframework.zip",
-    "size": 53798126,
-    "sha256": "03623bd074603713c8fc9d8063229d0c56bf58566c92cd8c6ed5ea09dee692e6"
+    "size": 21741067,
+    "sha256": "d36a255fe04936b9892b4120374129f29e432716270c3ac817a3ee3e172ee049",
+    "installedPath": "Library/Application Support/LegacyKit/Runtime"
   }
 }

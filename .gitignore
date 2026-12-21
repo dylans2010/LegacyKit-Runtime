@@ -1,0 +1,15 @@
+.build/
+Runtime/build/
+.swiftpm/
+
+# Vendored SDL: platform-irrelevant subtrees not needed by the iOS/macOS
+# static build (kept on disk for update-upstream.sh fidelity, excluded from git)
+Runtime/Upstream/vendor/SDL/test/
+Runtime/Upstream/vendor/SDL/Xcode/
+Runtime/Upstream/vendor/SDL/Xcode-iOS/
+Runtime/Upstream/vendor/SDL/VisualC/
+Runtime/Upstream/vendor/SDL/VisualC-GDK/
+Runtime/Upstream/vendor/SDL/VisualC-WinRT/
+Runtime/Upstream/vendor/SDL/android-project/
+Runtime/Upstream/vendor/SDL/android-project-ant/
+Runtime/Upstream/vendor/SDL/mingw/

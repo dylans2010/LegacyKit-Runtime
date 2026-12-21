@@ -1,0 +1,59 @@
+/target
+/touchHLE_sandbox
+/Saves
+/DCIM
+/touchHLE_apps
+/Games/*
+!/Games/README.txt
+touchHLE_log.txt
+touchHLE_log.previous.txt
+touchHLE_wallpaper.*
+/Log.txt
+/Log.previous.txt
+/Wallpaper.*
+
+# Xcode Project (Modern/Deeply Nested)
+**/*.xcodeproj/xcuserdata/
+**/*.xcworkspace/xcuserdata/
+**/.swiftpm/xcode/xcuserdata/
+**/*.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+**/*.xcworkspace/xcshareddata/*.xccheckout
+**/*.xcworkspace/xcshareddata/*.xcscmblueprint
+**/*.playground/**/timeline.xctimeline
+
+# Root (cargo-xcode-generated) project: opening it auto-generates scheme and
+# workspace state that isn't meant to be shared. Only iphone/iDared32bit.xcodeproj
+# has an intentionally-tracked shared scheme.
+/iDared32bitCore.xcodeproj/xcshareddata/
+
+# Android
+
+*.iml
+.gradle
+/local.properties
+.idea/
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+android/app/src/main/jniLibs
+android/app/build
+android/build
+android/.kotlin
+# Signing keys and their details. Never commit these.
+android/keystore.properties
+*.jks
+*.keystore
+
+# macOS
+
+.DS_Store
+
+# Default developer dump file
+
+DUMP.txt
+
+# Local, uncommitted Xcode signing settings (holds your Apple Team ID)
+
+/Local.xcconfig

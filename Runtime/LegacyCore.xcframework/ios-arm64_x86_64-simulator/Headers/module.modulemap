@@ -1,0 +1,4 @@
+module LegacyRuntimeCore {
+    header "legacykit_runtime.h"
+    export *
+}
