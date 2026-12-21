@@ -1,0 +1,4 @@
+LegacyPackaging uses marmelroy/Zip 2.1.2 (https://github.com/marmelroy/Zip),
+which is built on minizip (zlib license). Zip is used only for IPA
+extraction; archive creation uses LegacyKit's own stored-entry writer.
+Zip license: zlib License (see https://github.com/marmelroy/Zip/blob/master/LICENSE).

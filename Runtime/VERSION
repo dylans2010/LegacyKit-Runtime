@@ -1,0 +1,5 @@
+upstream_revision=570aedfc598385b049e5ffea08425ec886472046
+upstream_url=https://github.com/iDared32bit-emu/iDared32bit.git
+upstream_license=MPL-2.0
+submodule_vendor/SDL=ce76b17655aca5c1b2a0927cd2c801dba4022d35
+submodule_vendor/stb=9f1776a36d2a3d63c52f705c3a84b372cfed4340
