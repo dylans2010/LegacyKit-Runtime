@@ -55,7 +55,6 @@ public enum LegacyRuntimeInstaller {
     /// True when the expected runtime assets are installed, complete and match
     /// the runtime version this build expects.
     public static var isInstalled: Bool {
-        let fm = FileManager.default
         let directory = installDirectory
         guard let version = try? String(
             contentsOf: directory.appendingPathComponent(versionMarkerName),
@@ -111,14 +110,24 @@ public enum LegacyRuntimeInstaller {
             throw InstallError.downloadFailed(http.statusCode)
         }
         progress?(0.55)
-        let actualHash = try sha256Hex(of: archiveURL)
+        // URLSession gives a temporary file without a `.zip` extension. The Zip
+        // package rejects unknown extensions, so move it to a `.zip` path first.
+        let fm = FileManager.default
+        let staged = fm.temporaryDirectory
+            .appendingPathComponent("LegacyKitDownload_\(UUID().uuidString).zip")
+        defer { try? fm.removeItem(at: staged) }
+        if fm.fileExists(atPath: staged.path) {
+            try fm.removeItem(at: staged)
+        }
+        try fm.moveItem(at: archiveURL, to: staged)
+        let actualHash = try sha256Hex(of: staged)
         if actualHash != expectedArchiveSHA256 {
             throw InstallError.checksumMismatch(
                 expected: expectedArchiveSHA256,
                 actual: actualHash
             )
         }
-        try install(fromArchiveAt: archiveURL, progress: progress)
+        try install(fromArchiveAt: staged, progress: progress)
     }
 
     /// Installs runtime assets from a local zip archive.
@@ -139,7 +148,20 @@ public enum LegacyRuntimeInstaller {
             throw InstallError.invalidArchive(error.localizedDescription)
         }
 
-        try Zip.unzipFile(archiveURL, destination: staging, overwrite: true, password: nil)
+        // The Zip package only accepts `.zip`/`.cbz` paths. Copy the archive
+        // to a `.zip` path when it has another name or no extension.
+        var zipURL = archiveURL
+        var copiedArchive: URL?
+        if archiveURL.pathExtension.lowercased() != "zip" {
+            let copy = staging.deletingLastPathComponent()
+                .appendingPathComponent("LegacyKitArchive_\(UUID().uuidString).zip")
+            try fm.copyItem(at: archiveURL, to: copy)
+            copiedArchive = copy
+            zipURL = copy
+        }
+        defer { if let copiedArchive { try? fm.removeItem(at: copiedArchive) } }
+
+        try Zip.unzipFile(zipURL, destination: staging, overwrite: true, password: nil)
         progress?(0.85)
 
         // Verify everything required to build a ready-to-run compatibility

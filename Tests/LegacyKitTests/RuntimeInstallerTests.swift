@@ -127,6 +127,21 @@ final class RuntimeInstallerTests: XCTestCase {
         XCTAssertTrue(fm.fileExists(atPath: app.appendingPathComponent("CompatibilityHost").path))
     }
 
+    func testInstallFromArchiveWithoutZipExtension() throws {
+        let fm = FileManager.default
+        let archive = localRuntimeArchive()
+        let extensionless = fm.temporaryDirectory
+            .appendingPathComponent("LegacyKitDownload-\(UUID().uuidString).tmp")
+        defer { try? fm.removeItem(at: extensionless) }
+        try fm.copyItem(at: archive, to: extensionless)
+
+        LegacyRuntimeInstaller.removeInstalledRuntime()
+        defer { LegacyRuntimeInstaller.removeInstalledRuntime() }
+
+        try LegacyRuntimeInstaller.install(fromArchiveAt: extensionless)
+        XCTAssertTrue(LegacyRuntimeInstaller.isInstalled)
+    }
+
     func testRejectsArchiveWithWrongLayout() throws {
         let fm = FileManager.default
         let bogus = fm.temporaryDirectory
